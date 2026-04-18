@@ -1,0 +1,56 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Helpers ─────────────────────────────────────────────────────────────
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return request.auth.uid == uid;
+    }
+
+    function getUserRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function isOrganizer() {
+      return isSignedIn() && getUserRole() == 'organizer';
+    }
+
+    // ── Users collection ─────────────────────────────────────────────────────
+    match /users/{userId} {
+      // Any signed-in user can read their own doc
+      allow read: if isSignedIn() && isOwner(userId);
+      // User can create their own doc on sign-up
+      allow create: if isSignedIn() && isOwner(userId);
+      // User can update only their own doc
+      allow update: if isSignedIn() && isOwner(userId);
+      allow delete: if false;
+    }
+
+    // ── Events collection ─────────────────────────────────────────────────────
+    match /events/{eventId} {
+      // Any signed-in user can read events
+      allow read: if isSignedIn();
+      // Only organizers can create events
+      allow create: if isOrganizer();
+      // Organizer can only update/delete their own events
+      allow update, delete: if isOrganizer() &&
+        resource.data.organizerId == request.auth.uid;
+
+      // ── RSVPs sub-collection ─────────────────────────────────────────────
+      match /rsvps/{userId} {
+        // Organizer of event can read RSVPs
+        allow read: if isSignedIn() && (
+          isOwner(userId) ||
+          get(/databases/$(database)/documents/events/$(eventId)).data.organizerId == request.auth.uid
+        );
+        // Students can write their own RSVP
+        allow create, delete: if isSignedIn() && isOwner(userId);
+        allow update: if false;
+      }
+    }
+  }
+}

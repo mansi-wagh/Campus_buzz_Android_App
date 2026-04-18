@@ -1,0 +1,108 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Theme.CampusBuzz" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryDark">@color/primary_dark</item>
+        <item name="colorSecondary">@color/secondary</item>
+        <item name="colorAccent">@color/secondary</item>
+        <item name="android:colorBackground">@color/bg</item>
+        <item name="android:windowBackground">@drawable/bg_screen</item>
+        <item name="android:statusBarColor">@color/primary_dark</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="textInputStyle">@style/Widget.CampusBuzz.TextInputLayout</item>
+        <item name="materialButtonStyle">@style/Widget.CampusBuzz.Button</item>
+        <item name="chipStyle">@style/Widget.CampusBuzz.Chip</item>
+    </style>
+
+    <style name="Theme.CampusBuzz.Splash" parent="Theme.CampusBuzz">
+        <item name="android:windowBackground">@drawable/bg_logo</item>
+        <item name="android:statusBarColor">@color/primary_dark</item>
+    </style>
+
+    <style name="Theme.CampusBuzz.AppBar" parent="ThemeOverlay.MaterialComponents.ActionBar">
+        <item name="colorControlNormal">@color/text_white</item>
+        <item name="android:textColorPrimary">@color/text_white</item>
+    </style>
+
+    <style name="Widget.CampusBuzz.TextInputLayout" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="boxStrokeColor">@color/border</item>
+        <item name="boxBackgroundColor">@color/bg_card</item>
+        <item name="hintTextColor">@color/text_grey</item>
+        <item name="boxCornerRadiusTopStart">18dp</item>
+        <item name="boxCornerRadiusTopEnd">18dp</item>
+        <item name="boxCornerRadiusBottomStart">18dp</item>
+        <item name="boxCornerRadiusBottomEnd">18dp</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+    </style>
+
+    <style name="Widget.CampusBuzz.Button" parent="Widget.MaterialComponents.Button">
+        <item name="backgroundTint">@color/primary</item>
+        <item name="android:textColor">@color/text_white</item>
+        <item name="cornerRadius">18dp</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.03</item>
+        <item name="elevation">0dp</item>
+    </style>
+
+    <style name="Widget.CampusBuzz.Button.Outlined" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="strokeColor">@color/primary</item>
+        <item name="android:textColor">@color/primary</item>
+        <item name="cornerRadius">18dp</item>
+        <item name="android:minHeight">54dp</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <style name="Widget.CampusBuzz.Button.Error" parent="Widget.MaterialComponents.Button">
+        <item name="backgroundTint">@color/error</item>
+        <item name="android:textColor">@color/text_white</item>
+        <item name="cornerRadius">16dp</item>
+    </style>
+
+    <style name="Widget.CampusBuzz.Chip" parent="Widget.MaterialComponents.Chip.Filter">
+        <item name="chipCornerRadius">22dp</item>
+        <item name="chipBackgroundColor">@color/bg_surface</item>
+        <item name="android:textColor">@color/text_grey</item>
+        <item name="chipStrokeColor">@color/border</item>
+        <item name="chipStrokeWidth">1dp</item>
+    </style>
+
+    <style name="Widget.CampusBuzz.Card" parent="Widget.MaterialComponents.CardView">
+        <item name="cardCornerRadius">22dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="cardBackgroundColor">@color/bg_card</item>
+        <item name="strokeColor">@color/border</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
+    <style name="Widget.CampusBuzz.Toolbar" parent="Widget.MaterialComponents.Toolbar.Primary">
+        <item name="android:background">@color/bg</item>
+        <item name="titleTextColor">@color/text_dark</item>
+        <item name="navigationIconTint">@color/text_dark</item>
+    </style>
+
+    <style name="TextAppearance.CampusBuzz" parent="TextAppearance.MaterialComponents.Body1" />
+
+    <style name="TextAppearance.CampusBuzz.Label">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/text_grey</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.07</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+
+    <style name="TextAppearance.CampusBuzz.Heading">
+        <item name="android:textSize">24sp</item>
+        <item name="android:textColor">@color/text_dark</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.CampusBuzz.Sub">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/text_grey</item>
+    </style>
+
+</resources>

@@ -1,0 +1,68 @@
+<resources>
+    <string name="app_name">CampusBuzz</string>
+    <string name="tagline">Your campus. Your events.</string>
+
+    <string name="welcome_back">Welcome back</string>
+    <string name="sign_in_continue">Sign in to continue</string>
+    <string name="email_hint">you@university.edu</string>
+    <string name="sign_in">Sign In</string>
+    <string name="sign_up">Create Account</string>
+    <string name="no_account">Don\'t have an account? </string>
+    <string name="create_one">Create one</string>
+    <string name="already_account">Already have an account? </string>
+    <string name="sign_in_link">Sign In</string>
+    <string name="join_campusbuzz">Join CampusBuzz</string>
+    <string name="select_role">Select your role to get started</string>
+    <string name="role_student">Student</string>
+    <string name="role_organizer">Organizer</string>
+    <string name="or_divider">or</string>
+    <string name="continue_google">Continue with Google</string>
+    <string name="find_next_event">Find your next event</string>
+    <string name="my_dashboard">Dashboard</string>
+    <string name="sign_out">Sign Out</string>
+
+    <string name="create_event">Create Event</string>
+    <string name="event_title_hint">e.g. Annual Tech Hackathon</string>
+    <string name="description_hint">Describe the event...</string>
+    <string name="venue_hint">e.g. Main Auditorium</string>
+    <string name="capacity_hint">0 = unlimited</string>
+    <string name="add_poster">Add Event Poster</string>
+    <string name="tap_gallery">Tap to choose from gallery</string>
+    <string name="event_created">Event created successfully!</string>
+    <string name="event_deleted">Event deleted</string>
+    <string name="no_events_yet">No events yet</string>
+    <string name="tap_to_create">Tap + to create your first event</string>
+    <string name="no_events_found">No events found</string>
+    <string name="try_different">Try a different search or category</string>
+    <string name="search_hint">Search events...</string>
+    <string name="rsvp_now">RSVP Now</string>
+    <string name="rsvp_cancel">You\'re Going! Tap to cancel</string>
+    <string name="event_full">Event Full</string>
+    <string name="event_ended">Event Ended</string>
+    <string name="rsvp_cancelled">RSVP cancelled</string>
+    <string name="your_qr_pass">Your QR Pass</string>
+    <string name="show_at_venue">Show this at the venue</string>
+    <string name="close">Close</string>
+    <string name="about">About</string>
+    <string name="delete_event">Delete Event</string>
+    <string name="delete_confirm">Are you sure you want to delete this event? This cannot be undone.</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="new_event">New Event</string>
+    <string name="no_rsvps_yet">No RSVPs yet</string>
+
+    <string-array name="categories">
+        <item>Tech</item>
+        <item>Music</item>
+        <item>Sports</item>
+        <item>Art</item>
+        <item>Food</item>
+        <item>Academic</item>
+        <item>Social</item>
+        <item>Other</item>
+    </string-array>
+
+    <string name="col_users">users</string>
+    <string name="col_events">events</string>
+    <string name="col_rsvps">rsvps</string>
+</resources>

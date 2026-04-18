@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="100dp">
+
+            <!-- Poster / Hero image -->
+            <ImageView
+                android:id="@+id/img_poster"
+                android:layout_width="match_parent"
+                android:layout_height="260dp"
+                android:scaleType="centerCrop"
+                android:background="@color/bg_surface"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <!-- Category chip -->
+                <TextView
+                    android:id="@+id/tv_category"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="5dp"
+                    android:background="@drawable/bg_chip"
+                    android:textSize="12sp"
+                    android:textStyle="bold"/>
+
+                <Space android:layout_width="0dp" android:layout_height="12dp"/>
+
+                <!-- Title -->
+                <TextView
+                    android:id="@+id/tv_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/text_dark"/>
+
+                <Space android:layout_width="0dp" android:layout_height="6dp"/>
+
+                <!-- Organizer -->
+                <TextView
+                    android:id="@+id/tv_organizer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/text_grey"
+                    android:textSize="13sp"/>
+
+                <Space android:layout_width="0dp" android:layout_height="20dp"/>
+
+                <!-- Info card -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_card">
+
+                    <!-- Date -->
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:paddingHorizontal="16dp">
+                        <ImageView android:layout_width="18dp" android:layout_height="18dp"
+                            android:src="@android:drawable/ic_menu_today"
+                            android:tint="@color/primary"/>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:layout_marginStart="12dp"
+                            android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Date" android:textSize="11sp" android:textColor="@color/text_grey"/>
+                            <TextView android:id="@+id/tv_date"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:textSize="14sp" android:textStyle="bold" android:textColor="@color/text_dark"/>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/divider"/>
+
+                    <!-- Time -->
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:paddingHorizontal="16dp">
+                        <ImageView android:layout_width="18dp" android:layout_height="18dp"
+                            android:src="@android:drawable/ic_menu_rotate"
+                            android:tint="@color/primary"/>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:layout_marginStart="12dp"
+                            android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Time" android:textSize="11sp" android:textColor="@color/text_grey"/>
+                            <TextView android:id="@+id/tv_time"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:textSize="14sp" android:textStyle="bold" android:textColor="@color/text_dark"/>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/divider"/>
+
+                    <!-- Venue -->
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:paddingHorizontal="16dp">
+                        <ImageView android:layout_width="18dp" android:layout_height="18dp"
+                            android:src="@android:drawable/ic_menu_mapmode"
+                            android:tint="@color/primary"/>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:layout_marginStart="12dp"
+                            android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Venue" android:textSize="11sp" android:textColor="@color/text_grey"/>
+                            <TextView android:id="@+id/tv_venue"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:textSize="14sp" android:textStyle="bold" android:textColor="@color/text_dark"/>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/divider"/>
+
+                    <!-- Attendees -->
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:paddingHorizontal="16dp">
+                        <ImageView android:layout_width="18dp" android:layout_height="18dp"
+                            android:src="@android:drawable/ic_menu_myplaces"
+                            android:tint="@color/primary"/>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:layout_marginStart="12dp"
+                            android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Attendees" android:textSize="11sp" android:textColor="@color/text_grey"/>
+                            <TextView android:id="@+id/tv_attendees"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:textSize="14sp" android:textStyle="bold" android:textColor="@color/text_dark"/>
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <Space android:layout_width="0dp" android:layout_height="20dp"/>
+
+                <!-- About -->
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="@string/about"
+                    android:textSize="16sp" android:textStyle="bold" android:textColor="@color/text_dark"/>
+                <Space android:layout_width="0dp" android:layout_height="8dp"/>
+                <TextView android:id="@+id/tv_description"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textSize="14sp" android:textColor="@color/text_grey"
+                    android:lineSpacingMultiplier="1.6"/>
+
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Back button overlay -->
+    <FrameLayout
+        android:id="@+id/btn_back"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_margin="12dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:background="@android:color/white"
+        app:layout_anchor="@id/img_poster"
+        app:layout_anchorGravity="start|top">
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_gravity="center"
+            android:src="@android:drawable/ic_menu_revert"
+            android:tint="@color/text_dark"/>
+    </FrameLayout>
+
+    <!-- RSVP button -->
+    <LinearLayout
+        android:id="@+id/bottom_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:padding="16dp"
+        android:background="@color/bg">
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_rsvp"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="@string/rsvp_now"
+            style="@style/Widget.CampusBuzz.Button"/>
+    </LinearLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

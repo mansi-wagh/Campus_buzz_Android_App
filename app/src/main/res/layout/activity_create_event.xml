@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Toolbar -->
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@color/bg"
+            app:title="@string/create_event"
+            app:titleTextColor="@color/text_dark"
+            app:navigationIcon="@android:drawable/ic_menu_revert"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <!-- Poster picker -->
+            <FrameLayout
+                android:id="@+id/poster_picker"
+                android:layout_width="match_parent"
+                android:layout_height="180dp"
+                android:background="@drawable/bg_input"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:id="@+id/img_poster_preview"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:visibility="gone"/>
+
+                <LinearLayout
+                    android:id="@+id/poster_placeholder"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center">
+                    <ImageView android:layout_width="44dp" android:layout_height="44dp"
+                        android:src="@android:drawable/ic_menu_gallery"
+                        android:tint="@color/primary"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/add_poster"
+                        android:textColor="@color/primary"
+                        android:textStyle="bold"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="@string/tap_gallery"
+                        android:textColor="@color/text_grey"
+                        android:textSize="12sp"/>
+                </LinearLayout>
+            </FrameLayout>
+
+            <Space android:layout_width="0dp" android:layout_height="20dp"/>
+
+            <!-- Error banner -->
+            <LinearLayout android:id="@+id/error_banner"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:background="@drawable/bg_error"
+                android:padding="12dp" android:layout_marginBottom="16dp"
+                android:visibility="gone">
+                <ImageView android:layout_width="18dp" android:layout_height="18dp"
+                    android:src="@android:drawable/ic_dialog_alert" android:tint="@color/error"/>
+                <TextView android:id="@+id/tv_error"
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:layout_marginStart="8dp"
+                    android:textColor="@color/error" android:textSize="13sp"/>
+            </LinearLayout>
+
+            <!-- Title -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Event Title *" style="@style/TextAppearance.CampusBuzz.Label"
+                android:layout_marginBottom="6dp"/>
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_title"
+                style="@style/Widget.CampusBuzz.TextInputLayout"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="@string/event_title_hint">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_title"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:imeOptions="actionNext"/>
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <Space android:layout_width="0dp" android:layout_height="16dp"/>
+
+            <!-- Description -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Description *" style="@style/TextAppearance.CampusBuzz.Label"
+                android:layout_marginBottom="6dp"/>
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_desc"
+                style="@style/Widget.CampusBuzz.TextInputLayout"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="@string/description_hint">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_desc"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:minLines="4" android:gravity="top"
+                    android:inputType="textMultiLine"/>
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <Space android:layout_width="0dp" android:layout_height="16dp"/>
+
+            <!-- Category -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Category" style="@style/TextAppearance.CampusBuzz.Label"
+                android:layout_marginBottom="6dp"/>
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_category"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                android:layout_width="match_parent" android:layout_height="wrap_content">
+                <AutoCompleteTextView
+                    android:id="@+id/spinner_category"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="none"/>
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <Space android:layout_width="0dp" android:layout_height="16dp"/>
+
+            <!-- Venue -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Venue *" style="@style/TextAppearance.CampusBuzz.Label"
+                android:layout_marginBottom="6dp"/>
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_venue"
+                style="@style/Widget.CampusBuzz.TextInputLayout"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="@string/venue_hint">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_venue"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:imeOptions="actionNext"/>
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <Space android:layout_width="0dp" android:layout_height="16dp"/>
+
+            <!-- Date & Time -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Date &amp; Time *" style="@style/TextAppearance.CampusBuzz.Label"
+                android:layout_marginBottom="6dp"/>
+            <LinearLayout
+                android:id="@+id/btn_pick_date"
+                android:layout_width="match_parent" android:layout_height="56dp"
+                android:orientation="horizontal"
+                android:background="@drawable/bg_input"
+                android:gravity="center_vertical"
+                android:padding="16dp"
+                android:clickable="true" android:focusable="true">
+                <ImageView android:layout_width="20dp" android:layout_height="20dp"
+                    android:src="@android:drawable/ic_menu_today"
+                    android:tint="@color/text_grey"/>
+                <TextView android:id="@+id/tv_date"
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:layout_marginStart="12dp"
+                    android:textSize="14sp" android:textColor="@color/text_dark"/>
+                <ImageView android:layout_width="18dp" android:layout_height="18dp"
+                    android:src="@android:drawable/ic_menu_edit"
+                    android:tint="@color/primary"/>
+            </LinearLayout>
+
+            <Space android:layout_width="0dp" android:layout_height="16dp"/>
+
+            <!-- Capacity -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Capacity (0 = unlimited)" style="@style/TextAppearance.CampusBuzz.Label"
+                android:layout_marginBottom="6dp"/>
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_capacity"
+                style="@style/Widget.CampusBuzz.TextInputLayout"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="0">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_capacity"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="number"/>
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <Space android:layout_width="0dp" android:layout_height="32dp"/>
+
+            <!-- Submit -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_create"
+                android:layout_width="match_parent" android:layout_height="56dp"
+                android:text="@string/create_event"
+                style="@style/Widget.CampusBuzz.Button"/>
+
+            <Space android:layout_width="0dp" android:layout_height="32dp"/>
+
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
